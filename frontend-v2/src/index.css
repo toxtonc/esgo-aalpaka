@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-forest: #0a0c59; /* Navy Blue */
+  --color-moss: #1b2155;   /* Dark Blue */
+  --color-sage: #497e76;   /* Dark Teal */
+  --color-leaf: #09b77c;   /* Accent Green */
+  --color-mist: #a5e8d7;   /* Mint */
+  --color-cream: #f7f7f7;  /* Light Gray */
+  --color-sand: #bdbec0;   /* Gray */
+  --color-gold: #27c0ae;   /* Bright Teal */
+  --color-ink: #05062a;    /* Deepest Navy */
+  
+  --font-inter: "Inter", sans-serif;
+}
+
+:root {
+  --forest: #0a0c59;
+  --moss: #1b2155;
+  --sage: #497e76;
+  --leaf: #09b77c;
+  --mist: #a5e8d7;
+  --cream: #f7f7f7;
+  --sand: #bdbec0;
+  --gold: #27c0ae;
+  --ink: #05062a;
+}
+
+body {
+  background-color: var(--sage);
+  color: white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Inter', sans-serif;
+}
+
+.hero-gradient {
+  background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(106, 171, 126, 0.15) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 60% at 20% 80%, rgba(201, 168, 76, 0.1) 0%, transparent 60%);
+}
+
+.glass-card {
+  background-color: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}

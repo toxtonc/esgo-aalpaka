@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VSME Compass — Rendicontazione ESG Intelligente</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --forest:#1a2e1f;--moss:#2d4a35;--sage:#4a7c5a;--leaf:#6aab7e;
+  --mist:#c8dbc8;--cream:#f5f0e8;--sand:#e8dfd0;--gold:#c9a84c;
+  --ink:#0f1a12;--white:#ffffff;
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--cream);color:var(--forest);line-height:1.6;overflow-x:hidden}
+.hidden{display:none!important}
+
+/* NAV */
+nav.main-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:72px;
+  background:rgba(26,46,31,0.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(106,171,126,0.15);
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-mark{
+  width:38px;height:38px;background:linear-gradient(135deg,var(--leaf),var(--gold));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-weight:700;font-size:18px;color:var(--white);flex-shrink:0;
+}
+.nav-logo-text{font-family:var(--fd);font-size:22px;font-weight:600;color:var(--white);letter-spacing:.02em}
+.nav-logo-text span{color:var(--leaf)}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.72);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--leaf)}
+.btn-login{
+  background:transparent;border:1.5px solid var(--leaf);color:var(--leaf);
+  padding:9px 22px;border-radius:6px;font-family:var(--fb);font-size:13px;font-weight:600;
+  letter-spacing:.05em;cursor:pointer;transition:background .2s,color .2s;text-transform:uppercase;
+}
+.btn-login:hover{background:var(--leaf);color:var(--white)}
+
+/* HERO */
+.hero{
+  min-height:100vh;background:var(--forest);
+  display:flex;align-items:center;position:relative;overflow:hidden;
+  padding:120px 48px 80px;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(ellipse 60% 80% at 70% 50%,rgba(106,171,126,.12) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%,rgba(201,168,76,.08) 0%,transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(106,171,126,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(106,171,126,.05) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-content{position:relative;max-width:680px;animation:fadeUp .8s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(106,171,126,.15);border:1px solid rgba(106,171,126,.3);
+  border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600;
+  color:var(--leaf);letter-spacing:.08em;text-transform:uppercase;margin-bottom:32px;
+}
+.hero-badge::before{content:'';width:7px;height:7px;background:var(--leaf);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero h1{
+  font-family:var(--fd);font-size:clamp(42px,6vw,76px);font-weight:700;
+  color:var(--white);line-height:1.1;margin-bottom:24px;letter-spacing:-.01em;
+}
+.hero h1 em{font-style:italic;color:var(--leaf)}
+.hero p{font-size:18px;font-weight:300;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:48px;max-width:540px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn-primary{
+  background:linear-gradient(135deg,var(--leaf),var(--sage));color:var(--white);
+  padding:16px 36px;border:none;border-radius:8px;font-family:var(--fb);font-size:15px;
+  font-weight:600;cursor:pointer;transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 24px rgba(106,171,126,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(106,171,126,.5)}
+.btn-secondary{
+  background:transparent;color:var(--white);padding:16px 36px;
+  border:1.5px solid rgba(255,255,255,.25);border-radius:8px;font-family:var(--fb);
+  font-size:15px;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s;
+}
+.btn-secondary:hover{border-color:var(--white);background:rgba(255,255,255,.06)}
+
+.hero-visual{
+  position:absolute;right:80px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:16px;animation:fadeUp .8s .2s ease both;
+}
+@media(max-width:1100px){.hero-visual{display:none}}
+.metric-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:20px 28px;backdrop-filter:blur(10px);min-width:240px;
+}
+.mc-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.mc-value{font-family:var(--fd);font-size:32px;font-weight:700;color:var(--white)}
+.mc-value span{color:var(--leaf)}
+.mc-sub{font-size:12px;color:rgba(255,255,255,.5);margin-top:4px}
+.mc-bar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:12px;overflow:hidden}
+.mc-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--leaf),var(--gold));width:0;transition:width 1.5s ease}
+
+/* SECTIONS */
+section{padding:100px 48px}
+.section-label{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--sage);margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:'';width:30px;height:2px;background:var(--leaf);flex-shrink:0}
+.section-title{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:700;color:var(--forest);line-height:1.15;margin-bottom:20px}
+.section-sub{font-size:17px;font-weight:300;color:#4a5e4f;line-height:1.7;max-width:580px}
+
+/* CARDS */
+.what-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:64px}
+@media(max-width:900px){.what-grid{grid-template-columns:1fr}}
+.what-card{
+  background:var(--white);border-radius:16px;padding:40px 36px;
+  border:1px solid rgba(0,0,0,.06);position:relative;overflow:hidden;
+  transition:transform .3s,box-shadow .3s;
+}
+.what-card:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(26,46,31,.1)}
+.what-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--leaf),var(--gold))}
+.card-icon{
+  width:52px;height:52px;background:linear-gradient(135deg,rgba(106,171,126,.15),rgba(201,168,76,.1));
+  border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:24px;
+}
+.what-card h3{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--forest);margin-bottom:14px}
+.what-card p{font-size:15px;color:#546059;line-height:1.7}
+
+/* WHY */
+.why-useful{background:var(--forest);color:var(--white);position:relative;overflow:hidden}
+.why-useful::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(106,171,126,.1) 0%,transparent 70%)}
+.why-useful .section-title{color:var(--white)}
+.why-useful .section-sub{color:rgba(255,255,255,.6)}
+.why-useful .section-label{color:var(--leaf)}
+.why-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:64px;align-items:center}
+@media(max-width:900px){.why-layout{grid-template-columns:1fr;gap:40px}}
+.why-list{list-style:none;display:flex;flex-direction:column;gap:20px}
+.why-item{display:flex;gap:20px;align-items:flex-start}
+.why-num{width:36px;height:36px;border:1.5px solid rgba(106,171,126,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--leaf);flex-shrink:0}
+.why-text h4{font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px}
+.why-text p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+.why-panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:40px;backdrop-filter:blur(10px)}
+.why-panel h3{font-family:var(--fd);font-size:26px;font-weight:700;color:var(--white);margin-bottom:24px}
+.compliance-bar{margin-bottom:18px}
+.cb-header{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;color:rgba(255,255,255,.6)}
+.cb-header span:last-child{color:var(--leaf);font-weight:600}
+.cb-track{height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden}
+.cb-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--leaf),var(--gold));transition:width 1.8s ease;width:0}
+
+/* BANKS */
+.banks-section{background:var(--sand)}
+.banks-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:64px}
+@media(max-width:768px){.banks-grid{grid-template-columns:1fr}}
+.bank-card{
+  background:var(--white);border-radius:16px;padding:36px;border:1px solid rgba(0,0,0,.05);
+  display:flex;gap:24px;align-items:flex-start;transition:transform .3s,box-shadow .3s;
+}
+.bank-card:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(26,46,31,.08)}
+.bank-icon{width:48px;height:48px;background:var(--forest);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.bank-body h4{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--forest);margin-bottom:10px}
+.bank-body p{font-size:14px;color:#546059;line-height:1.65}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,26,18,.85);backdrop-filter:blur(8px);
+  z-index:200;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal-box{
+  background:var(--white);border-radius:20px;padding:52px 48px;
+  width:100%;max-width:440px;position:relative;transform:scale(.94);transition:transform .3s;
+}
+.modal-overlay.active .modal-box{transform:scale(1)}
+.modal-close{position:absolute;top:20px;right:20px;background:none;border:none;font-size:22px;color:#999;cursor:pointer;line-height:1}
+.modal-close:hover{color:var(--forest)}
+.modal-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
+.modal-logo-mark{width:34px;height:34px;background:linear-gradient(135deg,var(--leaf),var(--gold));border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:16px;font-weight:700;color:var(--white)}
+.modal-logo span{font-family:var(--fd);font-size:20px;font-weight:600;color:var(--forest)}
+.modal-box h2{font-family:var(--fd);font-size:28px;font-weight:700;color:var(--forest);margin-bottom:8px}
+.modal-box > p{font-size:14px;color:#7a907e;margin-bottom:32px}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--moss);margin-bottom:8px}
+.form-group input{
+  width:100%;padding:13px 16px;border:1.5px solid #d4ddd6;border-radius:8px;
+  font-family:var(--fb);font-size:15px;color:var(--forest);background:var(--cream);
+  transition:border-color .2s,box-shadow .2s;outline:none;
+}
+.form-group input:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(106,171,126,.15)}
+.form-footer{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:13px}
+.form-footer a{color:var(--sage);text-decoration:none}
+.form-footer a:hover{color:var(--forest)}
+.btn-full{
+  width:100%;padding:15px;background:linear-gradient(135deg,var(--moss),var(--sage));
+  color:var(--white);border:none;border-radius:8px;font-family:var(--fb);font-size:15px;
+  font-weight:600;cursor:pointer;transition:opacity .2s,transform .2s;
+}
+.btn-full:hover{opacity:.9;transform:translateY(-1px)}
+.login-hint{margin-top:16px;background:#f0f7f2;border-radius:8px;padding:10px 14px;font-size:12px;color:var(--sage);text-align:center}
+
+/* DASHBOARD */
+#dashboard-page{background:#f0f4f1;min-height:100vh}
+.dash-nav{
+  height:64px;background:var(--forest);display:flex;align-items:center;
+  justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:50;
+  border-bottom:1px solid rgba(106,171,126,.2);
+}
+.dash-logo{display:flex;align-items:center;gap:10px}
+.dash-logo-mark{width:32px;height:32px;background:linear-gradient(135deg,var(--leaf),var(--gold));border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:15px;font-weight:700;color:var(--white)}
+.dash-logo span{font-family:var(--fd);font-size:20px;font-weight:600;color:var(--white)}
+.dash-user{display:flex;align-items:center;gap:14px}
+.dash-user-name{font-size:14px;color:rgba(255,255,255,.75)}
+.dash-avatar{width:34px;height:34px;background:linear-gradient(135deg,var(--leaf),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--white)}
+.btn-logout{background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);padding:7px 16px;border-radius:6px;font-size:13px;cursor:pointer;font-family:var(--fb);transition:all .2s}
+.btn-logout:hover{border-color:rgba(255,255,255,.5);color:var(--white)}
+.dash-body{display:grid;grid-template-columns:1fr 400px;gap:24px;padding:24px 28px;max-width:1400px;margin:0 auto}
+@media(max-width:1100px){.dash-body{grid-template-columns:1fr}}
+
+/* CHAT */
+.chat-panel{
+  background:var(--white);border-radius:20px;border:1px solid rgba(0,0,0,.06);
+  display:flex;flex-direction:column;height:calc(100vh - 112px);overflow:hidden;
+  box-shadow:0 4px 24px rgba(26,46,31,.06);
+}
+.chat-header{padding:22px 28px;border-bottom:1px solid #eef2ee;display:flex;align-items:center;gap:14px}
+.chat-bot-avatar{width:42px;height:42px;background:linear-gradient(135deg,var(--sage),var(--leaf));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.chat-header-info h3{font-size:16px;font-weight:600;color:var(--forest)}
+.chat-header-info p{font-size:12px;color:var(--sage);display:flex;align-items:center;gap:6px}
+.chat-header-info p::before{content:'';width:7px;height:7px;background:#4caf77;border-radius:50%}
+.chat-messages{flex:1;overflow-y:auto;padding:24px 28px;display:flex;flex-direction:column;gap:18px}
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-track{background:transparent}
+.chat-messages::-webkit-scrollbar-thumb{background:#d0dbd2;border-radius:2px}
+.msg{display:flex;gap:12px;max-width:92%}
+.msg.user{flex-direction:row-reverse;margin-left:auto}
+.msg-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.msg.bot .msg-avatar{background:linear-gradient(135deg,var(--sage),var(--leaf));color:var(--white)}
+.msg.user .msg-avatar{background:var(--forest);color:var(--white)}
+.msg-bubble{padding:13px 18px;border-radius:16px;font-size:14px;line-height:1.6}
+.msg.bot .msg-bubble{background:#f0f7f2;color:var(--forest);border-bottom-left-radius:4px}
+.msg.user .msg-bubble{background:var(--forest);color:var(--white);border-bottom-right-radius:4px}
+.msg-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg-suggestion{padding:7px 14px;background:transparent;border:1px solid var(--leaf);border-radius:100px;font-size:12px;font-weight:500;color:var(--sage);cursor:pointer;font-family:var(--fb);transition:background .2s,color .2s}
+.msg-suggestion:hover{background:var(--leaf);color:var(--white)}
+.chat-input-area{padding:18px 24px;border-top:1px solid #eef2ee;display:flex;gap:10px;align-items:flex-end}
+.chat-input{flex:1;padding:13px 18px;border:1.5px solid #d4ddd6;border-radius:12px;font-family:var(--fb);font-size:14px;color:var(--forest);resize:none;outline:none;transition:border-color .2s;min-height:48px;max-height:120px}
+.chat-input:focus{border-color:var(--leaf)}
+.chat-send{width:48px;height:48px;background:linear-gradient(135deg,var(--moss),var(--sage));border:none;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:opacity .2s,transform .2s;flex-shrink:0}
+.chat-send:hover{opacity:.85;transform:translateY(-1px)}
+.chat-send svg{width:20px;height:20px}
+.typing-indicator{display:flex;gap:5px;padding:14px 18px;background:#f0f7f2;border-radius:16px;border-bottom-left-radius:4px;width:fit-content}
+.typing-dot{width:7px;height:7px;background:var(--sage);border-radius:50%;animation:tb 1.2s infinite}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes tb{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-8px)}}
+
+/* SIDEBAR */
+.right-sidebar{display:flex;flex-direction:column;gap:20px}
+.panel{background:var(--white);border-radius:20px;border:1px solid rgba(0,0,0,.06);padding:28px;box-shadow:0 4px 24px rgba(26,46,31,.05)}
+.panel-title{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--forest);margin-bottom:6px}
+.panel-sub{font-size:13px;color:#7a907e;margin-bottom:24px}
+.upload-zone{border:2px dashed #c4d4c8;border-radius:14px;padding:32px 20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;position:relative}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--leaf);background:rgba(106,171,126,.05)}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-icon{font-size:32px;margin-bottom:10px}
+.upload-zone h4{font-size:15px;font-weight:600;color:var(--forest);margin-bottom:4px}
+.upload-zone p{font-size:13px;color:#7a907e}
+.upload-zone span{color:var(--leaf);font-weight:600}
+.file-types{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;justify-content:center}
+.file-type-tag{padding:3px 10px;background:#f0f7f2;border-radius:100px;font-size:11px;font-weight:600;color:var(--sage);letter-spacing:.04em}
+.files-list{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.file-item{display:flex;align-items:center;gap:12px;padding:11px 14px;background:#f8faf8;border-radius:10px;border:1px solid #e8f0e8;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
+.file-icon-box{width:34px;height:34px;background:var(--forest);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.file-info{flex:1;min-width:0}
+.file-name{font-size:13px;font-weight:600;color:var(--forest);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-size{font-size:11px;color:#7a907e}
+.file-status{font-size:11px;font-weight:600;color:var(--leaf);background:rgba(106,171,126,.12);padding:3px 8px;border-radius:100px;white-space:nowrap}
+.p-steps{display:flex;flex-direction:column;gap:14px}
+.p-step{display:flex;align-items:center;gap:14px}
+.p-step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.p-step-dot.done{background:var(--leaf);color:var(--white)}
+.p-step-dot.active{background:var(--gold);color:var(--white)}
+.p-step-dot.todo{background:#e8f0e8;color:#aac0ae}
+.p-step-label{font-size:14px;font-weight:500}
+.p-step.done .p-step-label{color:var(--forest)}
+.p-step.active .p-step-label{color:var(--forest);font-weight:600}
+.p-step.todo .p-step-label{color:#aac0ae}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.5);padding:60px 48px 32px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+@media(max-width:768px){.footer-top{grid-template-columns:1fr}}
+.footer-brand p{font-size:14px;line-height:1.7;max-width:280px;margin-top:16px}
+.footer-col h5{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:16px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:10px;transition:color .2s}
+.footer-col a:hover{color:var(--leaf)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+
+/* SCROLL ANIM */
+.anim{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.anim.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- LANDING PAGE -->
+<div id="landing-page">
+
+<!-- NAV -->
+<nav class="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">V</div>
+    <span class="nav-logo-text">VSME <span>Compass</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#cosa-facciamo">Cosa Facciamo</a></li>
+    <li><a href="#perche-utile">Perché è Utile</a></li>
+    <li><a href="#banche">Banche</a></li>
+    <li><a href="#chi-siamo">Chi Siamo</a></li>
+    <li><a href="#servizi">Servizi Offerti</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <button class="btn-login" onclick="openLogin()">Accedi</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Powered by Intelligenza Artificiale</div>
+    <h1>Il tuo <em>Report VSME</em><br>compilato con precisione</h1>
+    <p>La piattaforma italiana per la rendicontazione ESG delle PMI. Compila il modulo VSME con il supporto dell'IA e integra i dati direttamente con il tuo istituto bancario.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="openLogin()">Inizia Ora — Gratis</button>
+      <button class="btn-secondary" onclick="document.getElementById('cosa-facciamo').scrollIntoView({behavior:'smooth'})">Scopri di più</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="metric-card">
+      <div class="mc-label">Completamento VSME</div>
+      <div class="mc-value"><span id="hero-pct">0</span>%</div>
+      <div class="mc-sub">Sezioni compilate: 7 di 9</div>
+      <div class="mc-bar"><div class="mc-bar-fill" id="hero-bar"></div></div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Conformità Normativa</div>
+      <div class="mc-value">✓ <span style="font-size:24px">Conforme</span></div>
+      <div class="mc-sub">Standard EFRAG 2024</div>
+    </div>
+    <div class="metric-card">
+      <div class="mc-label">Banche Collegate</div>
+      <div class="mc-value"><span>3</span></div>
+      <div class="mc-sub">Accesso diretto ai dati ESG</div>
+    </div>
+  </div>
+</section>
+
+<!-- COSA FACCIAMO -->
+<section style="background:var(--cream)" id="cosa-facciamo">
+  <div class="anim">
+    <div class="section-label">La nostra soluzione</div>
+    <h2 class="section-title">Compilazione assistita del<br>Modulo VSME con l'IA</h2>
+    <p class="section-sub">VSME Compass guida le PMI attraverso ogni sezione del modulo di rendicontazione di sostenibilità, riducendo tempi e rischi di errore grazie all'intelligenza artificiale.</p>
+  </div>
+  <div class="what-grid">
+    <div class="what-card anim" style="transition-delay:.1s">
+      <div class="card-icon">🤖</div>
+      <h3>Assistente IA Conversazionale</h3>
+      <p>Un chatbot specializzato risponde alle tue domande in tempo reale, interpreta i dati aziendali e suggerisce le risposte corrette per ogni campo del modulo VSME.</p>
+    </div>
+    <div class="what-card anim" style="transition-delay:.2s">
+      <div class="card-icon">📊</div>
+      <h3>Analisi Documenti Automatica</h3>
+      <p>Carica bilanci, fatture, contratti e documenti di sostenibilità: la nostra IA estrae automaticamente i dati rilevanti e li inserisce nel report.</p>
+    </div>
+    <div class="what-card anim" style="transition-delay:.3s">
+      <div class="card-icon">✅</div>
+      <h3>Validazione e Conformità</h3>
+      <p>Ogni sezione viene verificata rispetto agli standard EFRAG e alle linee guida VSME aggiornate. Ricevi alert immediati su dati mancanti o non conformi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERCHÉ È UTILE -->
+<section class="why-useful" id="perche-utile">
+  <div class="why-layout">
+    <div>
+      <div class="section-label">Vantaggi concreti</div>
+      <h2 class="section-title">Perché il VSME è fondamentale per la tua azienda</h2>
+      <p class="section-sub">Dal 2026 le PMI fornitrici di grandi imprese sono tenute a rendicontare la propria sostenibilità. Arrivarci preparati fa la differenza.</p>
+      <ul class="why-list" style="margin-top:40px">
+        <li class="why-item anim">
+          <div class="why-num">01</div>
+          <div class="why-text">
+            <h4>Accesso agevolato al credito</h4>
+            <p>Le banche usano i dati ESG per valutare il rischio. Un buon punteggio VSME migliora le condizioni di finanziamento e apre nuove linee di credito verde.</p>
+          </div>
+        </li>
+        <li class="why-item anim" style="transition-delay:.1s">
+          <div class="why-num">02</div>
+          <div class="why-text">
+            <h4>Compliance normativa anticipata</h4>
+            <p>La Direttiva CSRD estenderà gli obblighi alle PMI. Chi si adegua ora evita sanzioni future e costruisce un vantaggio competitivo duraturo.</p>
+          </div>
+        </li>
+        <li class="why-item anim" style="transition-delay:.2s">
+          <div class="why-num">03</div>
+          <div class="why-text">
+            <h4>Visibilità nella supply chain</h4>
+            <p>Grandi committenti richiedono ai fornitori dati ESG certificati. Il VSME è il tuo passaporto per rimanere nella filiera dei clienti più esigenti.</p>
+          </div>
+        </li>
+        <li class="why-item anim" style="transition-delay:.3s">
+          <div class="why-num">04</div>
+          <div class="why-text">
+            <h4>Reputazione e fiducia</h4>
+            <p>Dimostrare impegno verso ambiente, lavoro e governance rafforza la fiducia di clienti, dipendenti e investitori.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="anim" style="transition-delay:.2s">
+      <div class="why-panel">
+        <h3>Stato di conformità ESG</h3>
+        <div class="compliance-bar">
+          <div class="cb-header"><span>Ambiente (E)</span><span id="bar-e">0%</span></div>
+          <div class="cb-track"><div class="cb-fill" id="fill-e" data-target="78"></div></div>
+        </div>
+        <div class="compliance-bar">
+          <div class="cb-header"><span>Sociale (S)</span><span id="bar-s">0%</span></div>
+          <div class="cb-track"><div class="cb-fill" id="fill-s" data-target="91"></div></div>
+        </div>
+        <div class="compliance-bar">
+          <div class="cb-header"><span>Governance (G)</span><span id="bar-g">0%</span></div>
+          <div class="cb-track"><div class="cb-fill" id="fill-g" data-target="85"></div></div>
+        </div>
+        <div class="compliance-bar">
+          <div class="cb-header"><span>Completamento Modulo</span><span id="bar-m">0%</span></div>
+          <div class="cb-track"><div class="cb-fill" id="fill-m" data-target="67"></div></div>
+        </div>
+        <div style="margin-top:28px;padding:18px;background:rgba(255,255,255,.07);border-radius:12px;border:1px solid rgba(255,255,255,.1)">
+          <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em;font-weight:600">Punteggio Globale</div>
+          <div style="font-family:var(--fd);font-size:48px;font-weight:700;color:var(--white)">B<span style="color:var(--leaf)">+</span></div>
+          <div style="font-size:13px;color:rgba(255,255,255,.5);margin-top:4px">Buono · Accesso al credito verde abilitato</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANCHE -->
+<section class="banks-section" id="banche">
+  <div class="anim">
+    <div class="section-label">Ecosistema bancario</div>
+    <h2 class="section-title">Integrazione diretta con le banche</h2>
+    <p class="section-sub">VSME Compass si collega agli istituti bancari partner per trasmettere automaticamente il tuo profilo ESG, semplificando le pratiche di finanziamento sostenibile.</p>
+  </div>
+  <div class="banks-grid">
+    <div class="bank-card anim" style="transition-delay:.1s">
+      <div class="bank-icon">🏦</div>
+      <div class="bank-body">
+        <h4>Trasmissione Automatica dei Dati</h4>
+        <p>Il tuo report VSME viene condiviso in formato standardizzato con le banche partner, eliminando la necessità di inviare documentazione manualmente.</p>
+      </div>
+    </div>
+    <div class="bank-card anim" style="transition-delay:.2s">
+      <div class="bank-icon">💚</div>
+      <div class="bank-body">
+        <h4>Accesso al Credito Verde</h4>
+        <p>Un profilo ESG certificato sblocca prodotti finanziari agevolati: mutui green, finanziamenti per la transizione energetica e linee di credito sostenibili.</p>
+      </div>
+    </div>
+    <div class="bank-card anim" style="transition-delay:.3s">
+      <div class="bank-icon">🔒</div>
+      <div class="bank-body">
+        <h4>Sicurezza e Privacy dei Dati</h4>
+        <p>La condivisione avviene tramite API sicure con crittografia end-to-end. Scegli tu quali dati condividere e con quale istituto, in piena conformità GDPR.</p>
+      </div>
+    </div>
+    <div class="bank-card anim" style="transition-delay:.4s">
+      <div class="bank-icon">📈</div>
+      <div class="bank-body">
+        <h4>Monitoraggio Rating ESG</h4>
+        <p>La banca riceve aggiornamenti automatici del tuo rating di sostenibilità, migliorando la relazione creditizia nel tempo e favorendo condizioni di finanziamento più vantaggiose.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section id="chi-siamo" style="background:var(--cream)">
+  <div class="anim" style="max-width:760px;margin:0 auto;text-align:center">
+    <div class="section-label" style="justify-content:center">Il nostro team</div>
+    <h2 class="section-title">Chi Siamo</h2>
+    <p class="section-sub" style="margin:0 auto">Siamo un team di esperti in sostenibilità, finanza e intelligenza artificiale con un obiettivo chiaro: rendere la rendicontazione ESG accessibile a ogni PMI italiana. Combiniamo competenze normative, tecnologiche e finanziarie per offrire la piattaforma più completa sul mercato.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;max-width:900px;margin-left:auto;margin-right:auto">
+    <div class="what-card anim" style="text-align:center;padding:36px 24px">
+      <div style="font-size:44px;margin-bottom:16px">👩‍💼</div>
+      <h3 style="font-size:18px;margin-bottom:8px">Consulenza ESG</h3>
+      <p style="font-size:14px">Esperti certificati in reporting di sostenibilità e standard EFRAG</p>
+    </div>
+    <div class="what-card anim" style="text-align:center;padding:36px 24px;transition-delay:.15s">
+      <div style="font-size:44px;margin-bottom:16px">🤖</div>
+      <h3 style="font-size:18px;margin-bottom:8px">Team Tecnologico</h3>
+      <p style="font-size:14px">Ingegneri IA specializzati in NLP e analisi documentale avanzata</p>
+    </div>
+    <div class="what-card anim" style="text-align:center;padding:36px 24px;transition-delay:.3s">
+      <div style="font-size:44px;margin-bottom:16px">🏛️</div>
+      <h3 style="font-size:18px;margin-bottom:8px">Esperti Finanziari</h3>
+      <p style="font-size:14px">Ex-banker con esperienza in finanza sostenibile e relazioni istituzionali</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIZI OFFERTI -->
+<section id="servizi" style="background:var(--sand)">
+  <div class="anim">
+    <div class="section-label">Cosa offriamo</div>
+    <h2 class="section-title">Servizi Offerti</h2>
+    <p class="section-sub">Dalla compilazione guidata alla consulenza personalizzata, copriamo ogni aspetto del tuo percorso ESG.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px">
+    <div class="what-card anim" style="transition-delay:.1s">
+      <div class="card-icon">📝</div>
+      <h3>Compilazione Guidata VSME</h3>
+      <p>Accesso alla piattaforma con assistente IA per completare il modulo VSME passo dopo passo, con suggerimenti contestuali e validazione in tempo reale.</p>
+    </div>
+    <div class="what-card anim" style="transition-delay:.2s">
+      <div class="card-icon">📁</div>
+      <h3>Analisi Documentale IA</h3>
+      <p>Carica i tuoi documenti aziendali e lascia che la nostra IA estragga e classifichi automaticamente i dati ESG rilevanti per il report.</p>
+    </div>
+    <div class="what-card anim" style="transition-delay:.3s">
+      <div class="card-icon">🔗</div>
+      <h3>Integrazione Bancaria</h3>
+      <p>Collegamento diretto con le banche partner per la trasmissione sicura del profilo ESG e l'accesso ai prodotti di finanza sostenibile.</p>
+    </div>
+    <div class="what-card anim" style="transition-delay:.4s">
+      <div class="card-icon">👨‍💻</div>
+      <h3>Supporto Consulenziale</h3>
+      <p>Sessioni di consulenza con i nostri esperti ESG per affrontare le sezioni più complesse e garantire la massima qualità del report finale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section id="contatti" style="background:var(--forest);color:var(--white)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center">
+    <div class="anim">
+      <div class="section-label" style="color:var(--leaf)">Scrivici</div>
+      <h2 class="section-title" style="color:var(--white)">Contatti</h2>
+      <p style="font-size:17px;font-weight:300;color:rgba(255,255,255,.6);line-height:1.7;max-width:480px;margin-bottom:40px">Hai domande sul VSME o vuoi una demo personalizzata? Il nostro team risponde entro 24 ore lavorative.</p>
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;gap:16px;align-items:center">
+          <div style="width:44px;height:44px;background:rgba(106,171,126,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">📧</div>
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:4px">Email</div>
+            <div style="font-size:15px;color:var(--white)">info@vsmecompass.it</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center">
+          <div style="width:44px;height:44px;background:rgba(106,171,126,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">📞</div>
+          <div>
+            <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.4);margin-bottom:4px">Telefono</div>
+            <div style="font-size:15px;color:var(--white)">+39 02 1234 5678</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="anim" style="transition-delay:.2s">
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:40px">
+        <div class="form-group">
+          <label style="color:rgba(255,255,255,.5)">Nome e Cognome</label>
+          <input type="text" placeholder="Mario Rossi" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:var(--white)">
+        </div>
+        <div class="form-group">
+          <label style="color:rgba(255,255,255,.5)">Email Aziendale</label>
+          <input type="email" placeholder="mario@azienda.it" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:var(--white)">
+        </div>
+        <div class="form-group">
+          <label style="color:rgba(255,255,255,.5)">Messaggio</label>
+          <textarea rows="4" placeholder="Descrivi la tua esigenza…" style="width:100%;padding:13px 16px;border:1.5px solid rgba(255,255,255,.15);border-radius:8px;font-family:var(--fb);font-size:15px;color:var(--white);background:rgba(255,255,255,.08);resize:none;outline:none"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%">Invia Messaggio</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="nav-logo-mark" style="width:34px;height:34px;font-size:16px">V</div>
+        <span class="nav-logo-text" style="font-size:20px">VSME <span>Compass</span></span>
+      </div>
+      <p>La piattaforma italiana per la rendicontazione ESG delle PMI. Semplice, intelligente, conforme.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Prodotto</h5>
+      <a href="#cosa-facciamo">Come funziona</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#banche">Integrazione banche</a>
+      <a href="#" onclick="openLogin()">Accedi</a>
+    </div>
+    <div class="footer-col">
+      <h5>Azienda</h5>
+      <a href="#chi-siamo">Chi siamo</a>
+      <a href="#contatti">Contatti</a>
+      <a href="#">Blog ESG</a>
+      <a href="#">Carriere</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legale</h5>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Termini di Servizio</a>
+      <a href="#">Cookie Policy</a>
+      <a href="#">GDPR</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 VSME Compass S.r.l. — P.IVA 12345678901</span>
+    <span>Conforme EFRAG 2024 · CSRD Ready</span>
+  </div>
+</footer>
+
+</div><!-- /landing-page -->
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeLogin()">×</button>
+    <div class="modal-logo">
+      <div class="modal-logo-mark">V</div>
+      <span>VSME Compass</span>
+    </div>
+    <h2>Accedi alla piattaforma</h2>
+    <p>Inserisci le credenziali per accedere alla tua area riservata</p>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="nome@azienda.it">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="••••••••">
+    </div>
+    <div class="form-footer">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;color:#546059">
+        <input type="checkbox" style="accent-color:var(--leaf)"> Ricordami
+      </label>
+      <a href="#">Password dimenticata?</a>
+    </div>
+    <button class="btn-full" onclick="doLogin()">Entra nel tuo account</button>
+    <div class="login-hint">💡 Demo: usa qualsiasi email e password per accedere</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard-page" class="hidden">
+  <nav class="dash-nav">
+    <div class="dash-logo">
+      <div class="dash-logo-mark">V</div>
+      <span>VSME Compass</span>
+    </div>
+    <div class="dash-user">
+      <span class="dash-user-name" id="dash-username">Azienda SRL</span>
+      <div class="dash-avatar" id="dash-avatar">A</div>
+      <button class="btn-logout" onclick="doLogout()">Esci</button>
+    </div>
+  </nav>
+
+  <div class="dash-body">
+    <!-- CHAT -->
+    <div class="chat-panel">
+      <div class="chat-header">
+        <div class="chat-bot-avatar">🌿</div>
+        <div class="chat-header-info">
+          <h3>Assistente VSME</h3>
+          <p>Online e pronto ad aiutarti</p>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages"></div>
+      <div class="chat-input-area">
+        <textarea class="chat-input" id="chat-input" placeholder="Chiedi aiuto sulla compilazione del VSME…" rows="1" onkeydown="handleChatKey(event)"></textarea>
+        <button class="chat-send" onclick="sendMessage()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="right-sidebar">
+      <!-- PROGRESS -->
+      <div class="panel">
+        <div class="panel-title">Avanzamento VSME</div>
+        <div class="panel-sub">Report 2024 — Sezioni completate</div>
+        <div class="p-steps">
+          <div class="p-step done"><div class="p-step-dot done">✓</div><span class="p-step-label">Informazioni Generali</span></div>
+          <div class="p-step done"><div class="p-step-dot done">✓</div><span class="p-step-label">Governance e Strategia ESG</span></div>
+          <div class="p-step done"><div class="p-step-dot done">✓</div><span class="p-step-label">Ambiente — Energia e Emissioni</span></div>
+          <div class="p-step active"><div class="p-step-dot active">→</div><span class="p-step-label">Forza Lavoro e Diritti Umani</span></div>
+          <div class="p-step todo"><div class="p-step-dot todo">5</div><span class="p-step-label">Catena di Fornitura</span></div>
+          <div class="p-step todo"><div class="p-step-dot todo">6</div><span class="p-step-label">Consumatori e Prodotto</span></div>
+          <div class="p-step todo"><div class="p-step-dot todo">7</div><span class="p-step-label">Condotta di Business</span></div>
+        </div>
+      </div>
+
+      <!-- UPLOAD -->
+      <div class="panel">
+        <div class="panel-title">Carica Documenti</div>
+        <div class="panel-sub">Carica i file per la compilazione automatica</div>
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.docx" onchange="handleFiles(this.files)">
+          <div class="upload-icon">📂</div>
+          <h4>Trascina qui i file</h4>
+          <p>oppure <span>sfoglia dal computer</span></p>
+          <div class="file-types">
+            <span class="file-type-tag">PDF</span>
+            <span class="file-type-tag">XLSX</span>
+            <span class="file-type-tag">CSV</span>
+            <span class="file-type-tag">DOCX</span>
+          </div>
+        </div>
+        <div class="files-list" id="files-list"></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /dashboard-page -->
+
+<script>
+/* ---- LOGIN ---- */
+function openLogin(){document.getElementById('login-modal').classList.add('active')}
+function closeLogin(){document.getElementById('login-modal').classList.remove('active')}
+document.getElementById('login-modal').addEventListener('click',function(e){if(e.target===this)closeLogin()})
+
+function doLogin(){
+  const em=document.getElementById('login-email').value.trim();
+  const pw=document.getElementById('login-password').value.trim();
+  if(!em||!pw){alert('Inserisci email e password per continuare.');return}
+  closeLogin();
+  const name=em.split('@')[0];
+  const disp=name.charAt(0).toUpperCase()+name.slice(1);
+  document.getElementById('dash-username').textContent=disp;
+  document.getElementById('dash-avatar').textContent=disp.charAt(0).toUpperCase();
+  document.getElementById('landing-page').classList.add('hidden');
+  document.getElementById('dashboard-page').classList.remove('hidden');
+  window.scrollTo(0,0);
+  initChat();
+}
+function doLogout(){
+  document.getElementById('dashboard-page').classList.add('hidden');
+  document.getElementById('landing-page').classList.remove('hidden');
+  window.scrollTo(0,0);
+  document.getElementById('chat-messages').innerHTML='';
+  document.getElementById('files-list').innerHTML='';
+}
+
+/* ---- CHATBOT ---- */
+const qa=[
+  {t:['emissioni','co2','carbonio','ghg','gas serra','scope'],r:'Per le emissioni di gas serra il VSME richiede di rendicontare Scope 1 (dirette) e Scope 2 (energia acquistata). Puoi caricare le bollette energetiche e i dati sui consumi di carburanti: la nostra IA calcola automaticamente i valori in tonnellate di CO₂eq. Vuoi che ti guidi nella sezione E1?'},
+  {t:['dipendenti','forza lavoro','personale','lavoratori','contratto'],r:'La sezione "Forza Lavoro" (S1) raccoglie: numero dipendenti, tipologia contrattuale, gender gap, ore di formazione e infortuni sul lavoro. Puoi caricare il Libro Unico del Lavoro o un foglio Excel con i dati HR: l\'IA lo elaborerà in automatico.'},
+  {t:['banca','finanziamento','credito','prestito','mutuo'],r:'Con VSME Compass puoi trasmettere il tuo profilo ESG direttamente alle banche partner. Questo sblocca accesso a linee di credito green e può migliorare le condizioni di finanziamento. Dalla sezione "Integrazioni" del tuo profilo puoi selezionare le banche con cui condividere i dati.'},
+  {t:['governance','cda','consiglio','organo'],r:'La sezione Governance richiede informazioni sulla composizione degli organi sociali, le politiche anti-corruzione e il sistema di controllo interno. Di solito si parte dallo statuto aziendale e dall\'ultimo verbale del CdA: sono le sezioni più rapide da compilare.'},
+  {t:['scadenza','deadline','quando','termine'],r:'Per le PMI fornitrici di grandi imprese quotate, la prima rendicontazione VSME riguarda l\'esercizio 2025 con presentazione entro giugno 2026. Ti consiglio di completare il report con anticipo per avere tempo per la revisione. Vuoi impostare un promemoria?'},
+  {t:['fornitura','fornitori','supply chain'],r:'La sezione Supply Chain del VSME richiede di valutare i principali fornitori secondo criteri ESG. Non serve un audit completo: bastano una policy di selezione fornitori e un questionario di autodiagnostica. Posso generarti un modello pronto da inviare ai tuoi fornitori.'}
+];
+const defaults=[
+  'Ottima domanda! Il VSME è il modulo di rendicontazione di sostenibilità dedicato alle PMI europee. Posso aiutarti con una sezione specifica: emissioni, forza lavoro, governance o supply chain?',
+  'Capito! Posso guidarti passo dopo passo in questa sezione. Hai già i documenti aziendali pertinenti? Caricali nella sezione a destra e l\'IA li analizzerà automaticamente.',
+  'Per questa parte del report ho bisogno di alcuni dati che trovi normalmente nei bilanci o nei registri HR. Carica quello che hai e l\'assistente farà il resto!',
+  'Buona domanda. Posso indicarti esattamente quali dati ti servono e dove trovarli nei tuoi documenti aziendali. Vuoi procedere sezione per sezione?'
+];
+const suggs=[
+  ['Come calcolo le emissioni CO₂?','Come si integra con la banca?','Ho dipendenti a T.D., come li inserisco?'],
+  ['Cosa serve per la governance?','Quando è la scadenza VSME?','Come valuto i miei fornitori?'],
+  ['Posso caricare un PDF del bilancio?','Come migliorare il mio punteggio ESG?','Qual è la mia sezione più urgente?']
+];
+let si=0;
+
+function initChat(){
+  appendBot('Ciao! Sono il tuo assistente per la compilazione del report VSME 🌿\n\nSono qui per guidarti in ogni sezione: dalle emissioni energetiche alla forza lavoro, dalla governance alla supply chain. Come posso aiutarti oggi?',suggs[0]);
+}
+function appendBot(text,sg){
+  const c=document.getElementById('chat-messages');
+  const d=document.createElement('div');
+  d.className='msg bot';
+  let sh='';
+  if(sg&&sg.length)sh='<div class="msg-suggestions">'+sg.map(s=>`<button class="msg-suggestion" onclick="useSugg('${s.replace(/'/g,"\\'")}')"> ${s}</button>`).join('')+'</div>';
+  d.innerHTML=`<div class="msg-avatar">🌿</div><div><div class="msg-bubble">${text.replace(/\n/g,'<br>')}</div>${sh}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function appendUser(text){
+  const c=document.getElementById('chat-messages');
+  const d=document.createElement('div');
+  d.className='msg user';
+  d.innerHTML=`<div class="msg-avatar">${document.getElementById('dash-avatar').textContent}</div><div class="msg-bubble">${text}</div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function showTyping(){
+  const c=document.getElementById('chat-messages');
+  const d=document.createElement('div');
+  d.className='msg bot';d.id='typing-msg';
+  d.innerHTML=`<div class="msg-avatar">🌿</div><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function removeTyping(){const t=document.getElementById('typing-msg');if(t)t.remove()}
+function getResp(msg){
+  const l=msg.toLowerCase();
+  for(const item of qa){if(item.t.some(t=>l.includes(t)))return item.r}
+  return defaults[Math.floor(Math.random()*defaults.length)];
+}
+function sendMessage(){
+  const inp=document.getElementById('chat-input');
+  const text=inp.value.trim();if(!text)return;
+  appendUser(text);inp.value='';inp.style.height='auto';
+  showTyping();
+  setTimeout(()=>{removeTyping();si=(si+1)%suggs.length;appendBot(getResp(text),suggs[si]);},1200+Math.random()*600);
+}
+function useSugg(t){document.getElementById('chat-input').value=t;sendMessage()}
+function handleChatKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}}
+document.getElementById('chat-input').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'});
+
+/* ---- FILE UPLOAD ---- */
+const uz=document.getElementById('upload-zone');
+uz.addEventListener('dragover',e=>{e.preventDefault();uz.classList.add('dragover')});
+uz.addEventListener('dragleave',()=>uz.classList.remove('dragover'));
+uz.addEventListener('drop',e=>{e.preventDefault();uz.classList.remove('dragover');handleFiles(e.dataTransfer.files)});
+function fileIcon(n){if(/\.pdf$/i.test(n))return'📄';if(/\.(xlsx|xls|csv)$/i.test(n))return'📊';if(/\.docx?$/i.test(n))return'📝';return'📁'}
+function fmtSize(b){if(b<1024)return b+' B';if(b<1024*1024)return(b/1024).toFixed(1)+' KB';return(b/(1024*1024)).toFixed(1)+' MB'}
+function handleFiles(files){
+  const list=document.getElementById('files-list');
+  Array.from(files).forEach(f=>{
+    const item=document.createElement('div');item.className='file-item';
+    const id='s'+Date.now()+Math.random();
+    item.innerHTML=`<div class="file-icon-box">${fileIcon(f.name)}</div><div class="file-info"><div class="file-name">${f.name}</div><div class="file-size">${fmtSize(f.size)}</div></div><div class="file-status" id="${id}">Analisi…</div>`;
+    list.appendChild(item);
+    setTimeout(()=>{const el=document.getElementById(id);if(el)el.textContent='Elaborato ✓'},2200+Math.random()*1000);
+  });
+}
+
+/* ---- SCROLL ANIMATIONS ---- */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.15});
+document.querySelectorAll('.anim').forEach(el=>obs.observe(el));
+
+/* ---- HERO COUNTER ---- */
+setTimeout(()=>{
+  const bar=document.getElementById('hero-bar');
+  const pct=document.getElementById('hero-pct');
+  if(!bar||!pct)return;
+  bar.style.width='78%';
+  let n=0;const iv=setInterval(()=>{n+=2;pct.textContent=n;if(n>=78)clearInterval(iv)},18);
+},700);
+
+/* ---- COMPLIANCE BARS ---- */
+function animBars(){
+  ['e','s','g','m'].forEach(id=>{
+    const fill=document.getElementById('fill-'+id);
+    const label=document.getElementById('bar-'+id);
+    if(!fill)return;
+    const target=parseInt(fill.dataset.target);
+    fill.style.width=target+'%';
+    let n=0;const iv=setInterval(()=>{n+=2;label.textContent=Math.min(n,target)+'%';if(n>=target)clearInterval(iv)},18);
+  });
+}
+const whySec=document.querySelector('.why-useful');
+if(whySec){
+  const wo=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){animBars();wo.disconnect()}},{threshold:.3});
+  wo.observe(whySec);
+}
+</script>
+</body>
+</html>

@@ -28,7 +28,7 @@ def extract_payroll_data(text: str, tables: list) -> dict:
             "prompt": prompt,
             "stream": False,
             "format": "json"
-        }, timeout=60)
+        }, timeout=300)
         return json.loads(req.json().get("response", "{}"))
     except Exception as e:
         print(f"LLM Extraction failed: {e}")

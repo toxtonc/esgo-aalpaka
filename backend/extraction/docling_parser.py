@@ -1,6 +1,15 @@
-from docling.document_converter import DocumentConverter
+from docling.document_converter import DocumentConverter, PdfFormatOption
+from docling.datamodel.pipeline_options import PdfPipelineOptions
+from docling.datamodel.base_models import InputFormat
 
-converter = DocumentConverter()
+# Disabilitiamo l'OCR pesante e il riconoscimento tabellare ML per salvare la RAM 
+opts = PdfPipelineOptions()
+opts.do_ocr = False
+opts.do_table_structure = False
+
+converter = DocumentConverter(
+    format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)}
+)
 
 def parse_document(file_path: str) -> dict:
     """Parse any supported document with Docling. Returns structured content."""

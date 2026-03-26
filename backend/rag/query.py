@@ -22,7 +22,7 @@ def query_vsme(question: str, top_k: int = 5) -> list[dict]:
     """Retrieves relevant chunks for a question."""
     try:
         chroma_client = chromadb.PersistentClient(path=CHROMA_PERSIST_DIR)
-        collection = chroma_client.get_collection(name="vsme_docs")
+        collection = chroma_client.get_collection(name="vsme_collection")
         query_embedding = embed_text(question)
         
         results = collection.query(

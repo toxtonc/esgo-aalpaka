@@ -41,7 +41,7 @@ async def chat_endpoint(request: ChatRequest):
             "model": OLLAMA_LLM_MODEL,
             "prompt": system_prompt,
             "stream": False
-        }, timeout=60)
+        }, timeout=300)
         answer = req.json().get("response", "Errore nella generazione della risposta.")
     except Exception as e:
         print(f"Ollama Error: {e}")
