@@ -1,0 +1,12 @@
+{
+  "electricity_grid": {
+    "IT": {"ef_gco2_per_kwh": 315, "source": "ISPRA 2024", "year": 2024}
+  },
+  "fuels": {
+    "natural_gas": {"ncv_tj_per_gg": 48.0, "ef_tco2_per_tj": 56.1, "density_kg_per_m3": 0.717},
+    "diesel": {"ncv_tj_per_gg": 43.0, "ef_tco2_per_tj": 74.1, "density_kg_per_liter": 0.84},
+    "gasoline": {"ncv_tj_per_gg": 44.3, "ef_tco2_per_tj": 69.3, "density_kg_per_liter": 0.75},
+    "lpg": {"ncv_tj_per_gg": 47.3, "ef_tco2_per_tj": 63.1, "density_kg_per_liter": 0.54},
+    "heating_oil": {"ncv_tj_per_gg": 40.4, "ef_tco2_per_tj": 77.4, "density_kg_per_liter": 0.94}
+  }
+}

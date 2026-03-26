@@ -1,0 +1,20 @@
+# Ambienti Virtuali e Configurazione
+venv/
+env/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Database e File di vettorizzazione pesanti
+esgo.db
+chroma_db/
+
+# Cartelle temporanee create in runtime (Upload e Output)
+tmp_docs/
+templates/
+
+# Ignora anche i modelli scaricati localmente o metadati di sistema
+.DS_Store
+*.log

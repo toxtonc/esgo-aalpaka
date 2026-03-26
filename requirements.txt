@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+pydantic
+streamlit
+streamlit-authenticator
+docling
+llama-index
+llama-index-core
+llama-index-readers-docling
+chromadb
+openpyxl
+requests
